@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vigneshwaran — Full-Stack Software Engineer</title>
+  <meta name="description" content="Full-Stack Software Engineer in Chennai, India with 5+ years of experience across .NET, C#, Angular, React, SQL Server, and cross-platform mobile apps." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              925: '#0b1120',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-400 transition-colors duration-200">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand / Monogram -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 text-white font-mono font-semibold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          VW
+        </span>
+        <span class="font-semibold tracking-tight text-slate-900 dark:text-white">
+          Vigneshwaran
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-400">
+        <a href="#about" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">About</a>
+        <a href="#experience" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Stack</a>
+        <a href="#contact" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Theme Toggle Button -->
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle color theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 hover:border-emerald-500/50 transition-colors"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Download Ready-to-Deploy HTML File Button -->
+        <button
+          id="downloadHtmlBtn"
+          type="button"
+          title="Download this single-file portfolio to host on GitHub Pages, Vercel, or Netlify"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-emerald-500/60 text-slate-700 dark:text-slate-300 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          Export index.html
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open navigation menu"
+          class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-2">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900">About</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900">Experience</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900">Projects</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900">Tech Stack</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900">Contact</a>
+      <button
+        id="downloadHtmlBtnMobile"
+        type="button"
+        class="w-full mt-2 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-mono font-medium border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+        </svg>
+        Download Single-File HTML
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- Hero Section -->
+    <section class="pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Chennai, India • 5+ Years Experience
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+        Hi, I’m <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-cyan-500">Vigneshwaran</span>.<br />
+        <span class="text-slate-700 dark:text-slate-300 font-semibold text-2xl sm:text-4xl">Full-Stack Software Engineer.</span>
+      </h1>
+
+      <p class="mt-6 max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+        Building reliable web, mobile, and backend systems across <span class="text-slate-900 dark:text-slate-200 font-medium">.NET</span>, <span class="text-slate-900 dark:text-slate-200 font-medium">Angular</span>, <span class="text-slate-900 dark:text-slate-200 font-medium">React</span>, and <span class="text-slate-900 dark:text-slate-200 font-medium">SQL Server</span>—with 5+ years of hands-on experience in healthcare and LIMS ecosystems.
+      </p>
+
+      <!-- Primary CTA Buttons -->
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href="#projects"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm shadow-emerald-600/20 transition-all"
+        >
+          Explore Selected Work
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          onclick="copyEmailToClipboard()"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-500/60 text-slate-800 dark:text-slate-200 transition-colors"
+        >
+          <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="heroEmailLabel">vigneshwaran.dev@example.com</span>
+        </button>
+
+        <a
+          href="https://www.linkedin.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/60 hover:text-emerald-600 dark:hover:text-emerald-400 text-slate-700 dark:text-slate-300 transition-colors"
+        >
+          LinkedIn
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+
+        <a
+          href="https://github.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/60 hover:text-emerald-600 dark:hover:text-emerald-400 text-slate-700 dark:text-slate-300 transition-colors"
+        >
+          GitHub
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Quick Engineering Highlights Strip -->
+      <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80">
+          <div class="text-xl sm:text-2xl font-bold font-mono text-slate-900 dark:text-white">5+ Yrs</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">Production Engineering</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80">
+          <div class="text-xl sm:text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400">.NET & SQL</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">APIs, Services & Tuning</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80">
+          <div class="text-xl sm:text-2xl font-bold font-mono text-cyan-600 dark:text-cyan-400">iOS & Android</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">Angular, Ionic & Capacitor</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80">
+          <div class="text-xl sm:text-2xl font-bold font-mono text-slate-900 dark:text-white">LIMS</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">Healthcare & Lab Systems</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-4">
+          <p class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">01 / About</p>
+          <h2 class="mt-2 text-2xl font-bold text-slate-900 dark:text-white">How I Work</h2>
+        </div>
+        <div class="md:col-span-8 space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p>
+            Over the past 5+ years, I’ve spent most of my time bridging backend APIs, relational databases, and cross-platform web/mobile interfaces—primarily inside clinical diagnostics and Laboratory Information Management Systems (LIMS).
+          </p>
+          <p>
+            I enjoy taking messy, operational problems—like syncing lab orders across on-premise and cloud environments, tuning slow SQL Server stored procedures under daily load, or shipping mobile apps to doctors and field teams—and turning them into clean, dependable software that teams can rely on every day.
+          </p>
+          <p>
+            Outside day-to-day product engineering, I spend time exploring local LLM setups, Model Context Protocol (MCP) database integrations, and practical electronics prototyping with Arduino.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline Section -->
+    <section id="experience" class="py-16 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="mb-10">
+        <p class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">02 / Experience</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900 dark:text-white">Career Timeline</h2>
+      </div>
+
+      <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 space-y-10">
+        <!-- Role 1: ABI Health -->
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Software Engineer</h3>
+                <p class="text-sm font-medium text-emerald-600 dark:text-emerald-400">ABI Health • Full-time</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                Oct 2024 – Present
+              </span>
+            </div>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+              Developing and maintaining clinical and LIMS software ecosystems, cross-platform mobile apps (iOS & Android), high-throughput .NET 8 APIs, Redis caching layers, and SQL Server performance optimizations.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">.NET 8</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Angular & React</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Capacitor (iOS/Android)</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">SQL Server & Redis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role 2: Medall Healthcare Pvt Ltd -->
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Associate Engineer</h3>
+                <p class="text-sm font-medium text-cyan-600 dark:text-cyan-400">Medall Healthcare Pvt Ltd</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                Prior Experience
+              </span>
+            </div>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+              Built and supported technology-driven healthcare and diagnostic workflows, backend integrations, Windows background services, and clinical reporting pipelines across high-volume diagnostic operations.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">C# / .NET</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">SQL Server</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">SSRS Reporting</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Healthcare Integrations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="py-16 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">03 / Projects & Architecture</p>
+          <h2 class="mt-2 text-2xl font-bold text-slate-900 dark:text-white">Selected Systems & Builds</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            Click any project to inspect its architecture, deployment flow, and engineering impact.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Category Filter Tabs -->
+      <div id="filterTabs" class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter projects by category">
+        <button type="button" data-filter="All" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all bg-emerald-600 text-white shadow-sm">
+          All (6)
+        </button>
+        <button type="button" data-filter="Healthcare & LIMS" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-emerald-500/50">
+          Healthcare & LIMS
+        </button>
+        <button type="button" data-filter="Mobile Apps" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-emerald-500/50">
+          Mobile Apps
+        </button>
+        <button type="button" data-filter="Backend & Systems" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-emerald-500/50">
+          Backend & Systems
+        </button>
+        <button type="button" data-filter="Hardware & AI" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-emerald-500/50">
+          Hardware & AI
+        </button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid md:grid-cols-2 gap-6">
+        <!-- Populated dynamically via JavaScript for clean filtering & modal inspection -->
+      </div>
+    </section>
+
+    <!-- Skills & Tech Stack Section -->
+    <section id="skills" class="py-16 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="mb-10">
+        <p class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">04 / Technical Stack</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900 dark:text-white">Tools & Technologies</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-6">
+        <!-- Card 1: Backend & APIs -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+                <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+                <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
+                <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-slate-900 dark:text-white">Backend & APIs</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">C#</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">.NET 8</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">.NET Framework</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">ASP.NET Web API & WebForms</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Entity Framework</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Dapper</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">YARP Reverse Proxy</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Windows Services</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">IIS</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Frontend & Cross-Platform Mobile -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-slate-900 dark:text-white">Frontend & Cross-Platform Mobile</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Angular</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">React</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Redux Toolkit</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Ionic</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Capacitor (iOS & Android)</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">TypeScript</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Tailwind CSS</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Material-UI</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Chart.js</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Database & Reporting -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-slate-900 dark:text-white">Database & Reporting</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Microsoft SQL Server</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">T-SQL & Stored Procedures</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Query Plan Tuning</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Change Data Capture (CDC)</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">SQL Agent</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">SSRS (RDL)</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Redis</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Tooling & Automation -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-slate-900 dark:text-white">Tooling & Automation</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Git</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Visual Studio</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Cursor AI</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Android Studio</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Xcode</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Playwright & Cucumber</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Model Context Protocol (MCP)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16">
+      <div class="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/40 text-white border border-slate-800 shadow-lg">
+        <div class="max-w-2xl">
+          <p class="text-xs font-mono uppercase tracking-wider text-emerald-400">05 / Contact</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold">Let’s talk engineering or roles.</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+            Whether you’re hiring for a Full-Stack / .NET / Mobile engineering role, discussing LIMS & healthcare system architecture, or exploring a technical build, feel free to reach out directly.
+          </p>
+
+          <!-- Editable Email Utility for Quick Deployment Customization -->
+          <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-slate-950/70 border border-slate-700/80 font-mono text-xs sm:text-sm text-emerald-300">
+              <span id="contactEmailText">vigneshwaran.dev@example.com</span>
+              <button
+                type="button"
+                onclick="copyEmailToClipboard()"
+                class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-sans font-medium text-xs transition-colors shrink-0"
+              >
+                Copy Email
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="openCustomizeModal()"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono text-slate-200 transition-colors"
+            >
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+              </svg>
+              Edit Links Before Export
+            </button>
+          </div>
+
+          <div class="mt-6 pt-6 border-t border-slate-800 flex flex-wrap items-center gap-5 text-sm text-slate-400">
+            <a id="footerLinkedinLink" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+              <span>LinkedIn Profile</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+            <a id="footerGithubLink" href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+              <span>GitHub Profile</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+            <span class="text-slate-500">•</span>
+            <span>Based in Chennai, Tamil Nadu, India</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 text-center text-xs font-mono text-slate-500 dark:text-slate-500">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© <span id="currentYear"></span> Vigneshwaran. Built as a single-file portfolio ready for GitHub Pages / Vercel.</p>
+      <a href="#top" class="hover:text-emerald-500 transition-colors">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Architecture & Impact Modal -->
+  <div
+    id="projectModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div id="modalCategories" class="flex flex-wrap gap-1.5 mb-2"></div>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white"></h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          aria-label="Close project details"
+          class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="modalSummary" class="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+      <div class="mt-6 space-y-5">
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">
+            System Architecture & Implementation
+          </h4>
+          <ul id="modalArchitecture" class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc list-inside"></ul>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-2">
+            Operational Impact
+          </h4>
+          <p id="modalImpact" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 mb-2">Technologies Used</h4>
+          <div id="modalTech" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customize Links Modal (Allows updating Email, LinkedIn, GitHub before downloading index.html) -->
+  <div
+    id="customizeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Personalize Your Links</h3>
+        <button type="button" onclick="closeCustomizeModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+        Update your real contact links below, then click <strong>Save & Download index.html</strong> to get a deployment-ready file for GitHub Pages or Vercel.
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1">Email Address</label>
+          <input id="inputEmail" type="email" value="vigneshwaran.dev@example.com" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1">LinkedIn URL</label>
+          <input id="inputLinkedin" type="url" value="https://www.linkedin.com" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1">GitHub URL</label>
+          <input id="inputGithub" type="url" value="https://github.com" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button type="button" onclick="applyCustomLinks()" class="px-4 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white">
+          Apply to Page
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner (No alert() used anywhere) -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white text-xs sm:text-sm font-medium shadow-xl border border-slate-700 dark:border-emerald-500 flex items-center gap-2"
+  >
+    <svg class="w-4 h-4 text-emerald-400 dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage">Copied to clipboard</span>
+  </div>
+
+  <script>
+    // Structured Project Portfolio Data
+    const projects = [
+      {
+        id: 'pathworks',
+        title: 'PathWorks — Clinical Report Review & Approval App',
+        categories: ['Mobile Apps', 'Healthcare & LIMS'],
+        summary: 'Cross-platform iOS and Android application built with Angular and Capacitor connected to LIMS APIs for real-time clinical report review and doctor sign-off.',
+        tech: ['Angular', 'Capacitor', 'TypeScript', 'iOS/Xcode', 'Android/Gradle', 'LIMS APIs'],
+        architecture: [
+          'Built a unified Angular + TypeScript codebase packaged natively for iOS (Xcode) and Android (Gradle) via Capacitor.',
+          'Designed secure cloud-to-on-premise connectivity architecture allowing mobile devices to query lab records hosted behind enterprise hospital/lab networks.',
+          'Implemented structured result views, abnormal value flagging, and authenticated pathologist/doctor digital sign-off workflows.'
+        ],
+        impact: 'Enabled doctors and lab reviewers to verify and approve diagnostic reports securely from mobile devices without being tied to desktop workstations.'
+      },
+      {
+        id: 'lims-analytics',
+        title: 'LIMS Finance & Operations Analytics Dashboard',
+        categories: ['Healthcare & LIMS', 'Backend & Systems'],
+        summary: 'Full-stack analytics and operations platform powered by .NET 8 Web APIs, React, Redux Toolkit, and Material-UI with Redis caching and AI-assisted querying.',
+        tech: ['React', 'Redux Toolkit', 'Material-UI', '.NET 8', 'Redis', 'SQL Server'],
+        architecture: [
+          'Engineered modular .NET 8 REST APIs backed by Redis hybrid caching to serve high-frequency financial and operational KPIs with low latency.',
+          'Refactored and tuned complex multi-join SQL Server stored procedures using execution plan analysis and targeted indexing.',
+          'Built responsive React dashboards with Redux Toolkit state management and integrated an AI-powered natural-language financial querying assistant.'
+        ],
+        impact: 'Significantly reduced dashboard load times across large diagnostic datasets and gave finance teams faster visibility into daily revenue and center-wise collections.'
+      },
+      {
+        id: 'b2b-connect',
+        title: 'B2B Connect — Mobile Lab Billing Platform',
+        categories: ['Mobile Apps', 'Healthcare & LIMS'],
+        summary: 'Production mobile laboratory billing application built with Ionic, Angular, and Capacitor featuring barcode scanning, offline resilience, and native PDF exports.',
+        tech: ['Ionic', 'Angular', 'Capacitor', 'Android', 'Play Store'],
+        architecture: [
+          'Integrated native device camera barcode scanning for rapid sample accessioning and test order lookup at partner collection centers.',
+          'Built resilient order-entry flows that handle intermittent mobile connectivity gracefully before syncing with central billing endpoints.',
+          'Implemented native file-system exports and sharing for B2B invoices, manifests, and diagnostic receipts, shipping directly to the Google Play Store production track.'
+        ],
+        impact: 'Streamlined sample registration and billing for B2B collection partners in the field, cutting manual entry errors and turnaround time.'
+      },
+      {
+        id: 'order-push-printing',
+        title: 'Automated Order-Push & Silent Printing Pipeline',
+        categories: ['Backend & Systems', 'Healthcare & LIMS'],
+        summary: 'Mission-critical .NET Windows background services paired with SQL Server Agent jobs, Change Data Capture (CDC), and SSRS RDL clinical report layouts.',
+        tech: ['C#', '.NET Framework / .NET 8', 'Windows Services', 'SQL Server', 'CDC', 'SSRS', 'IIS'],
+        architecture: [
+          'Developed resilient C# Windows background services for automated order synchronization and unattended silent PDF printing at high-throughput lab desks.',
+          'Leveraged SQL Server Change Data Capture (CDC) and SQL Agent jobs to detect newly authorized clinical results reliably without polling bottlenecks.',
+          'Maintained custom SSRS RDL report templates and IIS-hosted web endpoints for barcode-verified diagnostic report delivery.'
+        ],
+        impact: 'Delivered dependable, zero-touch report printing and order routing across busy laboratory shifts with clear logging and retry safeguards.'
+      },
+      {
+        id: 'sql-mcp-llm',
+        title: 'SQL Server MCP Integration & Local LLM Workflows',
+        categories: ['Hardware & AI', 'Backend & Systems'],
+        summary: 'Configured Model Context Protocol (MCP) servers to connect Microsoft SQL Server safely to AI developer tools alongside local Gemma/Ollama experimentation.',
+        tech: ['MCP', 'SQL Server', 'Ollama', 'Gemma', 'TypeScript'],
+        architecture: [
+          'Set up Model Context Protocol (MCP) bridges connecting SQL Server schemas and metadata to AI coding environments (Cursor) for faster query inspection.',
+          'Enforced strict read-only database permissions, stored-procedure guardrails, and schema-scoped access to prevent accidental writes during exploration.',
+          'Tested local inference pipelines using Ollama and Gemma models for offline code and documentation assistance.'
+        ],
+        impact: 'Accelerated database schema navigation and stored-procedure debugging while keeping enterprise data boundaries strictly controlled.'
+      },
+      {
+        id: 'arduino-fault-detector',
+        title: 'Arduino Resistor-Ladder Cable Fault Detector',
+        categories: ['Hardware & AI'],
+        summary: 'Designed and wired a hardware diagnostic prototype using an Arduino and a parallel-switch resistor ladder to isolate open/short cable faults.',
+        tech: ['Arduino', 'C++', 'Analog Circuits', 'Hardware Prototyping'],
+        architecture: [
+          'Constructed a calibrated resistor-ladder network across multi-core test leads feeding into a single Arduino analog-to-digital (ADC) channel.',
+          'Wrote embedded C++ firmware with voltage-window thresholds to identify exact conductor breaks, cross-shorts, and continuity status in real time.'
+        ],
+        impact: 'Demonstrated low-cost multi-line fault isolation using minimal microcontroller pins and deterministic analog circuit design.'
+      }
+    ];
+
+    let activeFilter = 'All';
+    let currentEmail = 'vigneshwaran.dev@example.com';
+
+    // Initialize year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Render Project Cards
+    function renderProjects(filter = 'All') {
+      const grid = document.getElementById('projectsGrid');
+      const filtered = filter === 'All'
+        ? projects
+        : projects.filter(p => p.categories.includes(filter));
+
+      grid.innerHTML = filtered.map(project => `
+        <article
+          onclick="openProjectModal('${project.id}')"
+          class="group cursor-pointer p-6 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/60 dark:hover:border-emerald-500/50 transition-all flex flex-col justify-between shadow-sm hover:shadow-md"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${project.categories.map(cat => `
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                    ${cat}
+                  </span>
+                `).join('')}
+              </div>
+              <span class="text-xs font-mono text-slate-400 group-hover:text-emerald-500 transition-colors flex items-center gap-1">
+                Architecture
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </div>
+
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+              ${project.title}
+            </h3>
+
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              ${project.summary}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-1.5">
+            ${project.tech.map(t => `
+              <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                ${t}
+              </span>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter Tab Listeners
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-emerald-500/50';
+        });
+        btn.className = 'filter-btn active px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all bg-emerald-600 text-white shadow-sm';
+        renderProjects(activeFilter);
+      });
+    });
+
+    // Project Modal Functions
+    function openProjectModal(projectId) {
+      const project = projects.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalSummary').textContent = project.summary;
+      document.getElementById('modalImpact').textContent = project.impact;
+
+      document.getElementById('modalCategories').innerHTML = project.categories.map(cat => `
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+          ${cat}
+        </span>
+      `).join('');
+
+      document.getElementById('modalArchitecture').innerHTML = project.architecture.map(item => `
+        <li>${item}</li>
+      `).join('');
+
+      document.getElementById('modalTech').innerHTML = project.tech.map(t => `
+        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+          ${t}
+        </span>
+      `).join('');
+
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('projectModal').addEventListener('click', (e) => {
+      if (e.target.id === 'projectModal') closeProjectModal();
+    });
+    document.getElementById('customizeModal').addEventListener('click', (e) => {
+      if (e.target.id === 'customizeModal') closeCustomizeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeCustomizeModal();
+      }
+    });
+
+    // Customize Links Modal
+    function openCustomizeModal() {
+      const modal = document.getElementById('customizeModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById('customizeModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function applyCustomLinks() {
+      const emailVal = document.getElementById('inputEmail').value.trim();
+      const linkedinVal = document.getElementById('inputLinkedin').value.trim();
+      const githubVal = document.getElementById('inputGithub').value.trim();
+
+      if (emailVal) {
+        currentEmail = emailVal;
+        document.getElementById('heroEmailLabel').textContent = emailVal;
+        document.getElementById('contactEmailText').textContent = emailVal;
+      }
+      if (linkedinVal) {
+        document.getElementById('footerLinkedinLink').href = linkedinVal;
+        document.querySelectorAll('a[href*="linkedin.com"]').forEach(a => a.href = linkedinVal);
+      }
+      if (githubVal) {
+        document.getElementById('footerGithubLink').href = githubVal;
+        document.querySelectorAll('a[href*="github.com"]').forEach(a => a.href = githubVal);
+      }
+
+      closeCustomizeModal();
+      showToast('Links updated! Click "Export index.html" to save your deployment file.');
+    }
+
+    // Copy Email using document.execCommand('copy') for reliable iFrame support
+    function copyEmailToClipboard() {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = currentEmail;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`Copied ${currentEmail} to clipboard`);
+      } catch (err) {
+        showToast('Unable to copy automatically — please select and copy the email text.');
+      }
+    }
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = message;
+      banner.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('translate-y-20', 'opacity-0');
+      }, 3200);
+    }
+
+    // Dark / Light Theme Toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Download Single-File HTML for Immediate Deployment
+    function downloadPortfolioFile() {
+      // Ensure modals/toasts are closed in exported snapshot
+      closeProjectModal();
+      closeCustomizeModal();
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded index.html — ready for GitHub Pages, Vercel, or Netlify!');
+    }
+
+    document.getElementById('downloadHtmlBtn').addEventListener('click', downloadPortfolioFile);
+    document.getElementById('downloadHtmlBtnMobile').addEventListener('click', downloadPortfolioFile);
+
+    // Initial render
+    renderProjects('All');
+  </script>
+</body>
+</html>
